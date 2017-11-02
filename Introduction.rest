@@ -10,7 +10,7 @@ The Cross-scan Analysis Pipeline is a set of IDL-programming-language tools, con
 
 What CAP is not
 ===============
-The package does not deal with spectroscopic data, and is also limited to the analysis of a single feed (the main/central one, in case of multi-feed acquisitions). It does not perform map-making: it is strictly devoted to cross-scans. 
+The package does not deal with spectroscopic data, and is also limited to the analysis of single feed data (the main/central feed is considered, in case of multi-feed acquisitions). It does not perform map-making: it is strictly devoted to cross-scans. 
 
 
 Scan vs cross-scan 
