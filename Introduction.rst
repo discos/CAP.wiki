@@ -1,10 +1,6 @@
 
 .. _E_Intro: 
 
-************
-Introduction
-************
-
 
 What CAP is
 ============

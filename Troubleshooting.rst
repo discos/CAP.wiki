@@ -1,8 +1,5 @@
 .. _Troubleshooting:
 
-***************
-Troubleshooting
-***************
 
 The following sections list the solutions to the most common doubts and problems 
 encountered by users, including indications on how to deal with present bugs 
