@@ -2,7 +2,7 @@
 What is CAP?
 ************
 
-CAP is a set of IDL(c) programs, developed to process continuum cross-scans 
+CAP is a set of IDL-programming-language(c) tools, developed to process continuum cross-scans 
 (FITS files) acquired on point-like sources with the Italian radiotelescopes, 
 when used in single-dish mode by means of the DISCOS system. 
 
