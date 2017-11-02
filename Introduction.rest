@@ -17,7 +17,7 @@ Scan vs cross-scan
 ==================
 
 We define “scan” the cross-scan acquisition we want to use in order to obtain a single flux density measurement on a given source. 
-The “quantum element” of a cross-scan acquisition is composed by 4 sub-scans, as depicted in the following scheme. DISCOS users can schedule scans containing more subscans, according to the needed integration time, thus the number of subscans inside can raise to 4*N inside a single scan. 
+The “quantum element” of a cross-scan acquisition is composed by 4 sub-scans, as depicted in the following scheme. DISCOS users can schedule scans containing more subscans, according to the needed integration time, thus the number of subscans can raise to 4*N inside a single scan. 
 
 .. figure:: images/Cross-scan.jpg
    :scale: 100%
