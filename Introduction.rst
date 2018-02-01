@@ -5,7 +5,7 @@
 What CAP is
 ============
 
-The Cross-scan Analysis Pipeline is a set of IDL-programming-language tools, conceived to organise, flag and reduce continuum cross-scans performed - using the Italian dish antennas (using the DISCOS control software) - on point-like sources.  
+The Cross-scan Analysis Pipeline is a set of IDL-programming-language tools, conceived to organise, flag and reduce continuum cross-scans performed on point-like sources using the Italian dish antennas (with the DISCOS control software).  
 
 
 What CAP is not
@@ -24,7 +24,7 @@ The “quantum element” of a cross-scan acquisition is composed by 4 sub-scans
    :alt: Minimal composition of a cross-scan
    :align: center
 
-The scan-subscan structure reflects on the generation of folders and files inside DISCOS. Such structure, illustrated below, is the one required by CAP.
+The scan-subscan structure reflects on the generation of folders and files inside DISCOS. Such structure, illustrated below, is the one required by CAP as well.
 
 .. figure:: images/FolderScheme.png
    :scale: 100%
@@ -41,7 +41,9 @@ Glossary: terms and abbreviations
 :OTF: On-The-Fly acquisition. The antenna moves according to user-defined
  parameters, scanning the sky at constant speed. Data acquisition is active
  during the scan
-:Scan: a full set of subscans composing the OTF cross-scan acquisition. The minimum number of subscans composing a scan is 4, if the schedule was written using the provided tools. Each scan corresponds to a folder, where subscans are the single FITS files 
+:Scan: a full set of subscans composing the OTF cross-scan acquisition. 
+ The minimum number of subscans composing a scan is 4, if the schedule was written 
+ using the provided tools. Each scan corresponds to a folder, where subscans are the single FITS files 
 :Section: acquisition stream (aka “logical channel”), two for each feed (LCP and RCP)
 :Subscan: each of the single element (segment) composing a cross-scan. Each subscan corresponds to a FITS file
 :TPB: Total Power Backend
