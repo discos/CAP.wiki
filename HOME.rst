@@ -30,6 +30,6 @@ different takes
 
 (c)Exelis
 
--------------------------------
-Details coming soon. Very soon.
-------------------------------- 
+
+Details coming soon. Very soon. Promise.
+
