@@ -49,21 +49,21 @@ The fitting procedure exploits the following algorithm:
 CURVEFIT, exponential fitting, with partial derivatives, 2 free parameters
 Using a fixed Tatm, it estimates T0 e Tau0
 
-The employed function is
- Tsys - T0 = Tatm*(1- exp(-Tau0*x))
+The employed function is:
+  Tsys - T0 = Tatm*(1- exp(-Tau0*x))
 where x = airmass = 1/sin(El)
 
 By default, the program uses initial guess values for T0:
- Tric = T0 = 9 K @ 4.5-7.7 GHz
- Tric = T0 = 24 K @ 8.0-10.0 GHz
- Tric = T0 = 30 K @ 18.0-26.5 GHz
+  Tric = T0 = 9 K @ 4.5-7.7 GHz
+  Tric = T0 = 24 K @ 8.0-10.0 GHz
+  Tric = T0 = 30 K @ 18.0-26.5 GHz
 (the observed freq is read insite the FITS file itself)
 Users can indicate a custom value for T0, by passing the argument t0=ddd.d
 in the command line. 
 
 Tatm is derived from the weather parameters recorded in the FITS content:
- Tamb = average of the measurements stored in the file, converted to K
- Tatm = 0.683*Tamb + 78 this value is kept fixed within the fitting procedure. 
+  Tamb = average of the measurements stored in the file, converted to K
+  Tatm = 0.683*Tamb + 78 this value is kept fixed within the fitting procedure. 
 If users want to use a different relation, they might do so by providing
 their own parameters (m and q) so that Tatm will be computed as
   Tatm = m*Tamb +q 
@@ -86,11 +86,11 @@ Using the /allplots option, each FITS will produce an on-screen plot, automatica
 saved into a separate .jpg file.  
 
 EXAMPLE:
- IDL> opacity, elmin=25, elmax=85      exploits the skydip data in the 25°-85° elevation range only
- IDL> opacity, elmin=28                exploits the skydip data in the 28°-87° elevation range
- IDL> opacity, t0=40                   imposes that T0 is 40 K
- IDL> opacity, /allplots               produces individual plots (on screen and in JPG files)
- IDL> opacity, m=0.5, q=100            computes Tatm as Tatm = 0.5*Tamb + 100
+  IDL> opacity, elmin=25, elmax=85      exploits the skydip data in the 25°-85° elevation range only
+  IDL> opacity, elmin=28                exploits the skydip data in the 28°-87° elevation range
+  IDL> opacity, t0=40                   imposes that T0 is 40 K
+  IDL> opacity, /allplots               produces individual plots (on screen and in JPG files)
+  IDL> opacity, m=0.5, q=100            computes Tatm as Tatm = 0.5*Tamb + 100
 
 
 dataflagging.pro
