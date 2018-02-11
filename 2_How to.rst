@@ -29,10 +29,8 @@ Calling sequence
 
 :**separate**: Used to reorganize the dataset in band-separated folders and, inside them,  
  according to th nature of the source (flux calibrator, target, skydip)
-:**opacity**: (Optional) Used when needing to estimate the tau0 values, which are needed to compensate
- the subsequent calibrators/targets measurements inside the pipeline
-:**dataflagging**: (Optional) Used to visually inspect and flag each single subscan in the dataset 
- It exploits an interactive GUI   
+:**opacity**: (Optional) Used when needing to estimate the tau0 values, which are employed to compensate the subsequent calibrators/targets   measurements inside the pipeline
+:**dataflagging**: (Optional) Used to visually inspect and flag each single subscan in the dataset. It exploits an interactive GUI   
 :**runcalib**: Used in order to analyze the cross-scans acquired on flux density calibrators
  and to extract the counts-to-Jy factors to be then employed in the target data calibration. 
 :**c2jtimeline**: Used in order to reconstruct a timeline (averaged values or linear interpolations)
