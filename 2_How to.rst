@@ -42,11 +42,6 @@ Calling sequence
 :**srcaver**: (Optional) Used in order to reprocess runtarget’s output and average the 
  different measurements on a target basis
 
- 
-============================
-Procedures: full description
-============================
-Here follow the detailed descriptions and instructions in order to use the different procedures.
 
 
 
