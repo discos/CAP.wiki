@@ -135,7 +135,8 @@ USAGE::
      It is not possible to invoke "Back" after a "Skip" (for this reason the button is disabled);
   9) to interrupt the procedure, yet saving all the previously-performed flagging, click on "STOP and EXIT".
 
-OUTPUT FILE
+OUTPUT FILE:
+
 In each scan-based folder, a Chekfile_*.txt file (named after the folder itself) is created.
 It must be left inside the folder, where the pipeline is going to look for it. 
 
@@ -183,7 +184,8 @@ The option::
 overrides the use of the standard gain curves; it poses Gain=1 for all the elevations,
 thus practically avoiding the elevation-dependant gain compensation.
 
-COMPATIBILITY WITH CONVERTED FILES
+COMPATIBILITY WITH CONVERTED FILES:
+
 The program automatically handles the TP-like files resulting from the
 conversion of SARDARA acquisitions, which have raw counts levels in the
 orders of magnitude of 10E+06..10E+07, producing properly-formatted output tables.
