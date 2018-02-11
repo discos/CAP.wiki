@@ -49,28 +49,36 @@ The fitting procedure exploits the following algorithm:
 CURVEFIT, exponential fitting, with partial derivatives, 2 free parameters
 Using a fixed Tatm, it estimates T0 e Tau0
 
-The employed function is:
+The employed function is::
+
   Tsys - T0 = Tatm*(1- exp(-Tau0*x))
+
 where x = airmass = 1/sin(El)
 
-By default, the program uses initial guess values for T0:
+By default, the program uses initial guess values for T0::
+
   Tric = T0 = 9 K @ 4.5-7.7 GHz
   Tric = T0 = 24 K @ 8.0-10.0 GHz
   Tric = T0 = 30 K @ 18.0-26.5 GHz
+
 (the observed freq is read insite the FITS file itself)
 Users can indicate a custom value for T0, by passing the argument t0=ddd.d
 in the command line. 
 
-Tatm is derived from the weather parameters recorded in the FITS content:
+Tatm is derived from the weather parameters recorded in the FITS content::
+
   Tamb = average of the measurements stored in the file, converted to K
   Tatm = 0.683*Tamb + 78 this value is kept fixed within the fitting procedure. 
+
 If users want to use a different relation, they might do so by providing
-their own parameters (m and q) so that Tatm will be computed as
+their own parameters (m and q) so that Tatm will be computed as::
+
   Tatm = m*Tamb +q 
 
 As concerns the zenithal opacity Tau0, the pre-fitting guess values
 are estimated by means of a simplified relation, deriving the opacity 
-through the Tsys values measured near 30° and 90° of Elevation: 
+through the Tsys values measured near 30° and 90° of Elevation::
+ 
   init_tau=alog(2/(1+sqrt(1-4*(Tsys30-Tsys90)/Tatm)))
 
 Such Tsys values are extracted from the Tant datastream inside the skydip,
@@ -79,13 +87,14 @@ by selecting the nearest available samples.
 By default, a skydip is considered to span between 20° and 87° of elevation.
 The elmin ed elmax optional parameters can be used when needing to specify custom ranges.
 
-OUTPUT:
+OUTPUT: 
 The program generates a Tau.txt file containig the Tau0 estimates, plus a skydip_fit.ps 
 file showing various plots in multi-plot pages.
 Using the /allplots option, each FITS will produce an on-screen plot, automatically 
 saved into a separate .jpg file.  
 
-EXAMPLE:
+EXAMPLES::
+
   IDL> opacity, elmin=25, elmax=85      exploits the skydip data in the 25°-85° elevation range only
   IDL> opacity, elmin=28                exploits the skydip data in the 28°-87° elevation range
   IDL> opacity, t0=40                   imposes that T0 is 40 K
