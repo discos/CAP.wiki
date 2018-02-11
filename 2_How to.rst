@@ -10,13 +10,13 @@ Launch IDL
 
 $ IDL
 
-Inside IDL, procedures are compiled as
+Inside IDL, procedures are compiled as::
 
-IDL> .r procname 
+  IDL> .r procname 
 
-And then launched as
+And then launched as::
 
-IDL> procname [, key=value, key2=’stringvalue’, /option] 
+  IDL> procname [, key=value, key2=’stringvalue’, /option] 
 
 Inside the command line, the various arguments must be comma—separated. 
 If the procedure accepts input values, they are structured as key-value pairs.
