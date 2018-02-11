@@ -147,7 +147,7 @@ This procedure is devoted to the reduction of cross scans acquired on flux calib
 achieve the conversion factors cnt->Jy.
 It plots and analyses the data obtained by stacking all the subscans contained in any scan
 (i.e. subfolder) stored in the working folder.
-If users want to graphically choose the data folder, they must use::
+If users want to graphically choose the calibration data folder, they must use::
 
   IDL> runcalib, /pickpath    in order to select the path to the data parent folder (otherwise the chosen path is ./CALIBRATORS)
   IDL> runcalib, /skypath     in order to select the path to the folder containing the Tau.txt file (otherwise the chosen path is ./SKYDIPS)
@@ -192,14 +192,165 @@ orders of magnitude of 10E+06..10E+07, producing properly-formatted output table
 FITS files achieved with older versions of DISCOS (dating back to years 2008-2015)
 need to be converted into the proper FITS format (ask for a procedure named updatefits.pro).
 
+OUTPUT FILES
+
+The main output files are::
+
+  cal_stack_cub_sep.txt     (if the cubic baseline fitting was active)
+  cal_stack_cub_final.txt   (“)
+  cal_stack_lin_sep.txt     (if the linear baseline fitting was active)
+  cal_stack_lin_final.txt   (“)
+
+Such files contain the desired measurements, in particular the columns with the
+counts-to-Jy factors. 
+The “final” versions are the scan-based ones (used for the further phases), while the “sep” ones show 
+the results separately achieved on the stacked subscans, differentiated by scanning direction 
+(RA and Dec). 
+
+Additional files::
+
+  gain.txt  
+  cal_prints.txt 
+
+gain.txt is useful to those employing CAP to reduce TP data acquired during spectroscopy sessions. 
+The gain values inside this file should *not* b exploited for direct calibration. Important info is written 
+inside the file itself. 
+ 
+cal_prints.txt contains lots of printouts about the single operations performed by the code. 
+
+If the /plot option was chosen, PDFs will appear::
+
+  scan-based PDFs inside the main folder (if the /sub option was *not* chosen)
+  subscan-based PDFs inside the scan folders (if the /sub option was chosen)
+
 
 c2jtimeline.pro
 ===============
+This procedure performs an averaging or a linear fitting of the previously-produced cnt2Jy values, considering the
+output tables by runcalib.pro and grouping data according to a time range defined by the user (expressed in hours).
+By default, this gap is set to 24 hours.
+
+By default, the procedure performs an averaging of the cnt2Jy values inside the provided time range. 
+Users must specify if they want to extract linearly fitted cnt2Jy values (linfit value inside each gap),
+by setting the /linf option::
+
+  IDL> c2jtimeline, /linf
+
+By default, runcalib's output files are searched for inside the ./CALIBRATORS folder.
+Users might graphically select a different folder by using the /pickpath option::
+ 
+ IDL> c2jtimeline, /pickpath
+
+c2jtimeline'2 detailed results are plotted into .ps files, one devoted to the linear results, one to the cubic results.
+On screen, by default only the whole dataset/timeline is shown. To also display on screen the detailed plots,
+each showing the cnt2Jy trends inside a single time interval, use::
+
+ IDL> c2jtimeline, /detplot
+
+Notice: the program automatically handles the measurements achieved on TP-like files resulting from the
+conversion of SARDARA acquisitions, which have raw counts levels in the
+orders of magnitude of 10E+06, 10E+07, producing properly-formatted output tables.
+
+OUTPUT FILES
+
+According to the previously-seleted options, up to 4 main files will be produced::
+
+  cnt2Jy_excub.txt
+  cnt2Jy_cub.ps
+  cnt2Jy_exlin.txt
+  cnt2Jy_lin.ps 
+
+Inside the .txt files, the timelines are reported. 
+An MJD validity range is associated to every averaged cnt2Jy value (or to every linearly-fitted timeline). 
+JPGs with more plots will appear if the /detplot option was chosen.  
 
 
 runtarget.pro
 =============
+This procedure is devoted to the reduction of cross scans acquired on the observed target sources and
+apply the previously-measured conversion factors (cnt->Jy).
+It plots and analyses the data obtained by stacking all the subscans contained in any scan
+(i.e. subfolder) present inside the working folder.
+If users want to graphically choose the data folder, they must use::
+
+  IDL> runtarget, /pickpath    in order to select the path to the data parent folders (otherwise the chosen paths are ./CALIBRATORS and ./TARGETS)
+  IDL> runtarget, /skypath     in order to select the path to the folder containing skydips (otherwise the chosen path is ./SKYDIPS)
+
+Measurements for all the single subscans can be obtained by explicitly choosing this option::
+
+  IDL> runtarget, /sub
+
+The gaussian fitting performed on the (sub)scans can be run using three different baseline-fitting options,
+in particular::
+
+  IDL> runtarget, /linear    performs, and outputs, only the linear fitting of baselines
+  IDL> runtarget, /cubic     performs, and outputs, only the cubic fitting of baselines
+  IDL> runtarget, /both      performs, and outputs, both the cubic and linear fitting of baselines
+
+By default, the choice is 'both'.
+
+At present, graphic output is exceedingly slow, in particular for single subscans (if the /sub option is selected).
+So it is disabled by default. To enable it, explicitly set the option::
+
+  IDL> runtarget, /plot
+
+
+The option::
+
+  IDL> runcalib, /skipgc
+
+overrides the use of the standard gain curves; it poses Gain=1 for all the elevations,
+thus practically avoiding the elevation-dependent gain compensation.
+
+COMPATIBILITY WITH CONVERTED FILES
+
+The program automatically handles the TP-like files resulting from the
+conversion of SARDARA acquisitions, which have raw counts levels in the
+orders of magnitude of 10E+06..10E+07, producing properly-formatted output tables.
+FITS files achieved with older versions of DISCOS (dating back to years 2008-2015)
+need to be converted into the proper FITS format (ask for a procedure named updatefits.pro).
+
+OUTPUT FILES
+
+The main output files are::
+
+  tar_stack_cub_sep.txt     (if the cubic baseline fitting was active)
+  tar_stack_cub_final.txt   (“)
+  tar_stack_lin_sep.txt     (if the linear baseline fitting was active)
+  tar_stack_lin_final.txt   (“)
+
+Such files contain the desired measurements, in particular the columns with the
+measured flux densities. 
+The “final” versions are the scan-based ones, while the “sep” ones show 
+the results separately achieved on the stacked subscans, differentiated by scanning direction 
+(RA and Dec).
+ 
+Additional files::
+
+  tar_prints.txt 
+
+tar_prints.txt contains lots of printouts about the single operations performed by the code. 
+
+If the /plot option was chosen, PDFs will appear::
+
+  scan-based PDFs inside the main folder (if the /sub option was *not* chosen)
+  subscan-based PDFs inside the scan folders (if the /sub option was chosen)
 
 
 srcaver.pro
 ===========
+Program to average the LCP and RCP measurements produced by CAP, performing a source-based weighted mean. 
+Just select runtarget's output file from the graphic interface appearing after launching::
+
+  IDL> srcaver 
+  
+OUTPUT FILE 
+
+Results are written in a file named::
+
+  Combined_measurements.txt
+
+In case of multiple runs, the generated files are automatically numbered with a sequential suffix. 
+The produced file includes the full path to the original file given in input.  
+
+
