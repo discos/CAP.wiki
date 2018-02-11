@@ -142,6 +142,51 @@ It must be left inside the folder, where the pipeline is going to look for it.
 
 runcalib.pro
 ============
+This procedure is devoted to the reduction of cross scans acquired on flux calibrators and
+achieve the conversion factors cnt->Jy.
+It plots and analyses the data obtained by stacking all the subscans contained in any scan
+(i.e. subfolder) stored in the working folder.
+If users want to graphically choose the data folder, they must use::
+
+  IDL> runcalib, /pickpath    in order to select the path to the data parent folder (otherwise the chosen path is ./CALIBRATORS)
+  IDL> runcalib, /skypath     in order to select the path to the folder containing the Tau.txt file (otherwise the chosen path is ./SKYDIPS)
+
+Measurements for all the single subscans can be obtained by explicitly choosing this option::
+
+  IDL> runcalib, /sub
+
+The gaussian fitting performed on the (sub)scans can be run using three different baseline-fitting options,
+in particular::
+
+  IDL> runcalib, /linear    performs, and outputs, only the linear fitting of baselines
+  IDL> runcalib, /cubic     performs, and outputs, only the cubic fitting of baselines
+  IDL> runcalib, /both      performs, and outputs, both the cubic and linear fitting of baselines
+
+By default, the choice is 'both'.
+
+At present, graphic output is exceedingly slow, in particular for single subscans (if the /sub option is selected).
+So it is disabled by default.
+To enable it, explicitly set the option::
+
+  IDL> runcalib, /plot
+
+If non-standard calibrators are to be considered, users must specify the /extlist option,
+which allows them to pick a proper external list, where source names and nominal flux
+densities (Jy) are provided in the simple format (A,D).
+
+The option::
+
+  IDL> runcalib, /skipgc
+
+overrides the use of the standard gain curves; it poses Gain=1 for all the elevations,
+thus practically avoiding the elevation-dependent gain compensation.
+
+COMPATIBILITY WITH CONVERTED FILES
+The program automatically handles the TP-like files resulting from the
+conversion of SARDARA acquisitions, which have raw counts levels in the
+orders of magnitude of 10E+06..10E+07, producing properly-formatted output tables.
+FITS files achieved with older versions of DISCOS (dating back to years 2008-2015)
+need to be converted into the proper FITS format (ask for a procedure named updatefits.pro).
 
 
 c2jtimeline.pro
