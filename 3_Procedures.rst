@@ -11,7 +11,8 @@ Here follow the detailed descriptions and instructions in order to use the diffe
 
 separate.pro
 ============
-This procedure separates the acquisitions into sub-folders, depending on the frequency band and the calibrator/skydip/target nature of the scan.
+This procedure reorganizes the dataset. It separates the acquisitions into sub-folders, depending on the frequency 
+band and the calibrator/skydip/target nature of the scan.
 Launch the procedure and select the PARENT FOLDER, the one containing the YYYYMMDD subfolder(s) composing the dataset you want to reduce. 
  
 The usable RF bands are hard-coded.
@@ -87,9 +88,14 @@ by selecting the nearest available samples.
 By default, a skydip is considered to span between 20° and 87° of elevation.
 The elmin ed elmax optional parameters can be used when needing to specify custom ranges.
 
-OUTPUT: 
-The program generates a Tau.txt file containig the Tau0 estimates, plus a skydip_fit.ps 
+OUTPUT FILES
+The program generates a Tau.txt file containing the Tau0 estimates, plus a skydip_fit.ps 
 file showing various plots in multi-plot pages.
+Measurements resulting from a fitting procedure having a chi-squared value > 1 are
+highlighted inside the output file and rejected during the next analysis phases. 
+If wanting to include these measurements, too, edit the Tau.txt file and remove
+the chi-squared indications. 
+
 Using the /allplots option, each FITS will produce an on-screen plot, automatically 
 saved into a separate .jpg file.  
 
@@ -104,6 +110,34 @@ EXAMPLES::
 
 dataflagging.pro
 ================
+Program to visual inspect and flag continuum FITS acquisitions.
+
+USAGE::
+
+  1) Compile and run dataflagging.pro; 
+  2) (optional) select the user name's initials from the upper drop-down menu;
+  3) click on BROWSE button and select the parent folder containing the FITS-full folders; 
+  4) click on GO!;
+  5) if a checkfile (i.e. the list of flagged files) already exists for a FITS folder, 
+     a dialog box will appear. By answering "YES", users indicate they want to keep those 
+     flags and go on appending new ones for the so-far-unflagged data (if any). 
+     By answering "NO", they decide to start over, thus rewriting the checkfile; 
+  6) A new window will appear, where the content of each FITS file will be displayed. 
+     The two plots show: 
+       on the left --> Section 0
+       on the right --> Section 1  
+     Users are asked to express their opinion on the sections to be KEPT (i.e. sent
+     to the following phases of the data reduction) by clicking on NONE, LEFT, RIGHT, BOTH. 
+     The button "BOTH (V. good)" can be ignored, or used to pinpoint the particularly 
+     good acquisitions (for future uses, such as the implementation of AI tools);
+  7) the "Skip" button skips the FITS presently displayed, leaving it unflagged (beware: CAP will by defaut consider it good!);
+  8) using the "Back" button, the previous FITS is re-displayed and re-flagged (the old flag is overwritten).
+     It is not possible to invoke "Back" after a "Skip" (for this reason the button is disabled);
+  9) to interrupt the procedure, yet saving all the previously-performed flagging, click on "STOP and EXIT".
+
+OUTPUT FILE
+In each scan-based folder, a Chekfile_*.txt file (named after the folder itself) is created.
+It must be left inside the folder, where the pipeline is going to look for it. 
 
 
 runcalib.pro
