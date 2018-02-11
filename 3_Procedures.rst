@@ -15,7 +15,7 @@ This procedure separates the acquisitions into sub-folders, depending on the fre
 Launch the procedure and select the PARENT FOLDER, the one containing the YYYYMMDD subfolder(s) composing the dataset you want to reduce. 
  
 The usable RF bands are hard-coded.
-The original version of this procedure considers the following bands and frequency boundaries (MHz):
+The original version of this procedure considers the following bands and frequency boundaries (MHz)::
  
   pbounds=[300,1000]
   lbounds=[1000,2000]
@@ -24,13 +24,13 @@ The original version of this procedure considers the following bands and frequen
   xbounds=[8000,10000]
   kbounds=[18000,26500]
  
-If observing with more than one sub-band in the K-band RF range, specify /multiK as in
+If observing with more than one sub-band in the K-band RF range, specify /multiK as in::
  
   IDL> separa, /multiK    (in this case, kbounds=[18000,20000,23000,26500])
  
 Default flux density calibrators are considered to be 3C48, 3C123, 3C286, 3C295, NGC7027.
 When wanting to specify a custom list of calibrators, provide an external text file
-containing as columns the source names and the flux densities already computed for the observed frequency (the same list must be used when running "runcalib"), and then use
+containing as columns the source names and the flux densities already computed for the observed frequency (the same list must be used when running "runcalib"), and then use::
  
   IDL> separa, /extlist
 
@@ -46,8 +46,8 @@ At startup a dialog box appears: select the folder holding
 either the skydip FITS files or the subfolders containing them. 
 
 The fitting procedure exploits the following algorithm: 
-CURVEFIT, exponential fitting, with partial derivatives, 2 free parameters
-Using a fixed Tatm, it estimates T0 e Tau0
+CURVEFIT, exponential fitting, with partial derivatives, 2 free parameters.
+Using a fixed Tatm, it estimates T0 and Tau0.
 
 The employed function is::
 
@@ -68,7 +68,7 @@ in the command line.
 Tatm is derived from the weather parameters recorded in the FITS content::
 
   Tamb = average of the measurements stored in the file, converted to K
-  Tatm = 0.683*Tamb + 78 this value is kept fixed within the fitting procedure. 
+  Tatm = 0.683*Tamb + 78 (this value is kept fixed within the fitting procedure) 
 
 If users want to use a different relation, they might do so by providing
 their own parameters (m and q) so that Tatm will be computed as::
