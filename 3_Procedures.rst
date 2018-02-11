@@ -89,6 +89,7 @@ By default, a skydip is considered to span between 20° and 87° of elevation.
 The elmin ed elmax optional parameters can be used when needing to specify custom ranges.
 
 OUTPUT FILES
+
 The program generates a Tau.txt file containing the Tau0 estimates, plus a skydip_fit.ps 
 file showing various plots in multi-plot pages.
 Measurements resulting from a fitting procedure having a chi-squared value > 1 are
@@ -135,7 +136,7 @@ USAGE::
      It is not possible to invoke "Back" after a "Skip" (for this reason the button is disabled);
   9) to interrupt the procedure, yet saving all the previously-performed flagging, click on "STOP and EXIT".
 
-OUTPUT FILE:
+OUTPUT FILE
 
 In each scan-based folder, a Chekfile_*.txt file (named after the folder itself) is created.
 It must be left inside the folder, where the pipeline is going to look for it. 
@@ -184,7 +185,7 @@ The option::
 overrides the use of the standard gain curves; it poses Gain=1 for all the elevations,
 thus practically avoiding the elevation-dependant gain compensation.
 
-COMPATIBILITY WITH CONVERTED FILES:
+COMPATIBILITY WITH CONVERTED FILES
 
 The program automatically handles the TP-like files resulting from the
 conversion of SARDARA acquisitions, which have raw counts levels in the
