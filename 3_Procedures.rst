@@ -115,7 +115,7 @@ Program to visual inspect and flag continuum FITS acquisitions.
 USAGE::
 
   1) Compile and run dataflagging.pro; 
-  2) (optional) select the user name's initials from the upper drop-down menu;
+  2) (optional) select the user code from the upper drop-down menu;
   3) click on BROWSE button and select the parent folder containing the FITS-full folders; 
   4) click on GO!;
   5) if a checkfile (i.e. the list of flagged files) already exists for a FITS folder, 
@@ -151,6 +151,9 @@ If users want to graphically choose the data folder, they must use::
   IDL> runcalib, /pickpath    in order to select the path to the data parent folder (otherwise the chosen path is ./CALIBRATORS)
   IDL> runcalib, /skypath     in order to select the path to the folder containing the Tau.txt file (otherwise the chosen path is ./SKYDIPS)
 
+If no Tau.txt is found, all the analysis will be carried out without applying the atmospheric opacity compensation. 
+
+
 Measurements for all the single subscans can be obtained by explicitly choosing this option::
 
   IDL> runcalib, /sub
@@ -165,8 +168,7 @@ in particular::
 By default, the choice is 'both'.
 
 At present, graphic output is exceedingly slow, in particular for single subscans (if the /sub option is selected).
-So it is disabled by default.
-To enable it, explicitly set the option::
+So it is disabled by default. To enable it, explicitly set the option::
 
   IDL> runcalib, /plot
 
@@ -179,7 +181,7 @@ The option::
   IDL> runcalib, /skipgc
 
 overrides the use of the standard gain curves; it poses Gain=1 for all the elevations,
-thus practically avoiding the elevation-dependent gain compensation.
+thus practically avoiding the elevation-dependant gain compensation.
 
 COMPATIBILITY WITH CONVERTED FILES
 The program automatically handles the TP-like files resulting from the
