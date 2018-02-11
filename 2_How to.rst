@@ -5,10 +5,9 @@
 Compiling and launching procedures
 ==================================
 
-Open a terminal. 
-Launch IDL
+Open a terminal and launch IDL::
 
-$ IDL
+  $ IDL
 
 Inside IDL, procedures are compiled as::
 
