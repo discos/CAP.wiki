@@ -35,9 +35,9 @@ Calling sequence
  and to extract the counts-to-Jy factors to be subsequently employed in the target data calibration 
 :**c2jtimeline**: Used in order to reconstruct a timeline (averaged values or linear interpolations)
  of the counts-to-Jy conversion factors. Notice: this procedure still needs refinements, yet
-it is compulsory to use it, as the target data calibration requires the counts-to-Jy values 
-formatted as only c2jtimeline does. If you want to provide your own counts-to-Jy values, study such output 
-format and filenames, and employ them to generate your custom list  
+ it is compulsory to use it, as the target data calibration requires the counts-to-Jy values 
+ formatted as only c2jtimeline does. If you want to provide your own counts-to-Jy values, study such output 
+ format and filenames, and employ them to generate your custom list  
 :**runtarget**: Used in order to reduce and calibrate the cross-scans acquired on target sources
 :**srcaver**: (Optional) Used in order to reprocess runtarget’s output and average the 
  different measurements on a target basis
