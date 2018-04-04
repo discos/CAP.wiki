@@ -32,7 +32,7 @@ When using dataflagging, you need to pick a day-based folder as the input choice
 
    * **dataflagging shows black windows where data plots should appear**
  
-This happens when previously-run programs inside IDL leave some pending display operations. Reset your session and re-compile and re-run dataflagging. 
+This happens when previously-run programs inside IDL leave some pending display operations. Reset your session (with .full) and re-compile and re-run dataflagging. 
 
 
 
