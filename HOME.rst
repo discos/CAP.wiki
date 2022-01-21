@@ -7,7 +7,7 @@ CAP is a set of IDL-programming-language(c) tools, developed to process continuu
 when used in single-dish mode by means of the DISCOS system. 
 
 ---------------------------------
-This pipeline allows the user to:
+This pipelineSSS allows the user to:
 ---------------------------------
 
 1. rearrange the date-based datasets, separating acquisition in frequency-based folders 
